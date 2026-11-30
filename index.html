@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portal Ujian Resmi SMPN 1 Kandat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        .id-card-b1 { width: 102mm; min-height: 65mm; box-sizing: border-box; }
+        .id-card-kolektif { width: 100%; min-height: 67mm; box-sizing: border-box; }
+        .f4-sheet { width: 215mm; min-height: 330mm; box-sizing: border-box; }
+
+        @media print {
+            @page {
+                size: 215mm 330mm;
+                margin: 6mm;
+            }
+            body {
+                background-color: white !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print { display: none !important; }
+            .page-break:not(:last-child) {
+                page-break-after: always;
+                break-after: page;
+            }
+            .print-full {
+                width: 100% !important;
+                max-width: none !important;
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .f4-sheet {
+                width: 100% !important;
+                min-height: 314mm !important;
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 !important;
+                padding: 2mm !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 min-h-screen py-6 px-3 font-sans text-gray-800">
+
+    <!-- MENU NAVIGASI ATAS -->
+    <div id="navContainer" class="no-print max-w-5xl mx-auto mb-6 bg-slate-200 p-1.5 rounded-xl shadow-inner flex flex-wrap gap-1 justify-center text-xs font-bold">
+        <button id="btnNav0" onclick="switchModul(0)" class="px-3.5 py-2 rounded-lg bg-white shadow text-indigo-700 transition">🏠 Beranda</button>
+        <button id="btnNav1" onclick="switchModul(1)" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">💳 Kartu Siswa</button>
+        <button id="btnNav2" onclick="switchModul(2)" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">📅 Jadwal Siswa</button>
+        <button id="btnNav6" onclick="switchModul(6)" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">📝 Ujian</button>
+        <button id="btnNav3" onclick="switchModul(3)" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">👨‍🏫 Jadwal Pengawas</button>
+        <button id="btnNav4" onclick="switchModul(4)" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">🗂️ Kartu Kolektif</button>
+        <button id="btnNav5" onclick="switchModul(5)" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">🚪 Peserta Ruangan</button>
+    </div>
+
+    <!-- MODUL 0: BERANDA -->
+    <div id="secM0" class="max-w-4xl mx-auto">
+        <div class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-blue-600 text-white rounded-2xl p-8 shadow-xl mb-8 text-center relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center">
+                <div class="w-20 h-20 bg-white rounded-2xl shadow-lg flex items-center justify-center p-2 mb-4">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR150c4ZqMXZ4qrhx1d3eDSEq8fI1OHjwzcaDOjsmJDsK4Ug3Iqittu9xBI&s=10" alt="Logo SMPN 1 Kandat" class="w-full h-full object-contain">
+                </div>
+
+                <div id="badgeRoleTitle" class="inline-block bg-white/25 backdrop-blur-md px-4 py-1 rounded-full text-xs font-semibold mb-3 tracking-wide">
+                    PORTAL INFORMASI & ADMINISTRASI UJIAN
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3 leading-tight">
+                    CBT SPENSAKA<br>Anti Curang
+                </h1>
+                <p class="text-sm sm:text-base text-indigo-100 font-normal mb-6 leading-relaxed">
+                    Silakan gunakan layanan administrasi dan informasi ujian online terpadu ini.
+                </p>
+                <div class="flex flex-wrap gap-3 justify-center">
+                    <button onclick="switchModul(6)" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold text-xs py-2.5 px-5 rounded-xl shadow-md transition flex items-center gap-1.5">📝 Masuk Ruang Ujian</button>
+                    <button onclick="switchModul(1)" class="bg-white text-indigo-700 font-bold text-xs py-2.5 px-5 rounded-xl shadow-md transition">💳 Cetak Kartu Siswa</button>
+                    <button onclick="switchModul(2)" class="bg-indigo-900/50 text-white font-bold text-xs py-2.5 px-5 rounded-xl border border-white/20 transition">📅 Lihat Jadwal Ujian</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="gridAksesCepat" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div onclick="switchModul(6)" class="bg-white p-5 rounded-xl shadow-md border border-amber-200 hover:border-amber-400 hover:shadow-lg transition cursor-pointer">
+                <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center text-xl font-bold mb-3">📝</div>
+                <h3 class="font-bold text-slate-800 text-base mb-1">Ruang Ujian Online</h3>
+                <p class="text-xs text-slate-500">Akses daftar soal ujian, token, dan tombol pengerjaan ujian online.</p>
+            </div>
+            <div onclick="switchModul(1)" class="bg-white p-5 rounded-xl shadow-md border hover:border-indigo-400 transition cursor-pointer">
+                <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center text-xl font-bold mb-3">💳</div>
+                <h3 class="font-bold text-slate-800 text-base mb-1">Cetak Kartu Ujian Mandiri</h3>
+                <p class="text-xs text-slate-500">Siswa dapat mencari dan mengunduh kartu ujian menggunakan NIS.</p>
+            </div>
+            <div onclick="switchModul(2)" class="bg-white p-5 rounded-xl shadow-md border hover:border-indigo-400 transition cursor-pointer">
+                <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center text-xl font-bold mb-3">📅</div>
+                <h3 class="font-bold text-slate-800 text-base mb-1">Jadwal Ujian Siswa</h3>
+                <p class="text-xs text-slate-500">Cek jadwal lengkap mata pelajaran dan waktu ujian per kelas.</p>
+            </div>
+            <div id="cardMenu3" onclick="switchModul(3)" class="bg-white p-5 rounded-xl shadow-md border hover:border-indigo-400 transition cursor-pointer">
+                <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center text-xl font-bold mb-3">👨‍🏫</div>
+                <h3 class="font-bold text-slate-800 text-base mb-1">Jadwal Kepengawasan Guru</h3>
+                <p class="text-xs text-slate-500">Filter tugas kepengawasan guru berdasarkan tanggal, nama, atau ruangan.</p>
+            </div>
+            <div id="cardMenu4" onclick="switchModul(4)" class="bg-white p-5 rounded-xl shadow-md border hover:border-indigo-400 transition cursor-pointer">
+                <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center text-xl font-bold mb-3">🗂️</div>
+                <h3 class="font-bold text-slate-800 text-base mb-1">Kartu Kolektif (Panitia)</h3>
+                <p class="text-xs text-slate-500">Cetak kartu seluruh siswa per kelas (8 kartu per lembar F4).</p>
+            </div>
+            <div id="cardMenu5" onclick="switchModul(5)" class="bg-white p-5 rounded-xl shadow-md border hover:border-indigo-400 transition cursor-pointer">
+                <div class="w-10 h-10 bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center text-xl font-bold mb-3">🚪</div>
+                <h3 class="font-bold text-slate-800 text-base mb-1">Daftar Peserta Tempel Ruangan</h3>
+                <p class="text-xs text-slate-500">Cetak lembar daftar peserta ukuran F4 untuk ditempel pada pintu ruang ujian.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODUL 1: KARTU SISWA -->
+    <div id="secM1" class="hidden">
+        <div class="no-print max-w-md mx-auto bg-white p-6 rounded-xl shadow-md mb-8 border">
+            <h1 class="text-xl font-bold text-slate-800 text-center mb-1">Cetak Kartu Ujian</h1>
+            <p class="text-xs text-slate-500 text-center mb-4">Masukkan Username / NIS Anda</p>
+            <form onsubmit="submitCariKartu(event)" class="space-y-3">
+                <input type="text" id="nisInput" placeholder="Masukkan NIS" required class="w-full px-3 py-2 border rounded-lg text-xs outline-none">
+                <button type="submit" id="btnCariM1" class="w-full bg-indigo-600 text-white py-2 rounded-lg text-xs font-bold">Cari Kartu Ujian</button>
+            </form>
+        </div>
+        <div id="cardContainer" class="hidden flex flex-col items-center">
+            <div class="no-print w-[102mm] mb-2 flex justify-between">
+                <button onclick="unduhGambar('areaKartu', 'Kartu_Ujian.png', 'btnDlM1')" id="btnDlM1" class="bg-blue-600 text-white text-xs px-3 py-1 rounded">Unduh PNG</button>
+                <button onclick="window.print()" class="bg-emerald-600 text-white text-xs px-3 py-1 rounded">Cetak</button>
+            </div>
+            <div id="areaKartu" class="print-area id-card-b1 bg-white p-2.5 rounded shadow border flex flex-col justify-between">
+                <div class="border-b pb-1 mb-1 flex items-center justify-between">
+                    <img id="logoSekolah" src="" class="w-7 h-7 object-contain hidden" crossorigin="anonymous">
+                    <div class="text-center flex-1 px-1">
+                        <h2 id="nSekolah" class="text-[9px] font-bold uppercase"></h2>
+                        <p id="nUjian" class="text-[7.5px] font-semibold uppercase"></p>
+                    </div>
+                    <div class="w-7"></div>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5 my-auto items-center">
+                    <div id="boxFoto" class="col-span-1 w-[16mm] h-[21mm] bg-slate-200 border text-[7px] flex items-center justify-center text-slate-400 font-bold overflow-hidden">FOTO</div>
+                    <div class="col-span-3">
+                        <table class="w-full text-[8px]">
+                            <tr><td class="w-14">Username</td><td>: <span id="rNis" class="font-bold"></span></td></tr>
+                            <tr><td>Password</td><td>: <span id="rPass" class="font-bold text-indigo-700"></span></td></tr>
+                            <tr><td>Nama</td><td>: <span id="rNama" class="font-bold"></span></td></tr>
+                            <tr><td>Kelas</td><td>: <span id="rKelas"></span></td></tr>
+                            <tr><td>No Ujian</td><td>: <span id="rNo" class="font-bold"></span></td></tr>
+                            <tr><td>Ruang</td><td>: <span id="rRuang"></span></td></tr>
+                        </table>
+                    </div>
+                </div>
+                <div class="flex justify-between items-end text-[7px] border-t pt-1">
+                    <span>*Wajib dibawa</span>
+                    <div class="text-center">
+                        <p><span id="tKota"></span>, <span id="tTgl"></span></p>
+                        <p>Kepala Sekolah,</p>
+                        <img id="imgTtd" src="" class="h-6 mx-auto object-contain hidden" crossorigin="anonymous">
+                        <p id="tKepsek" class="font-bold underline"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODUL 2: JADWAL SISWA -->
+    <div id="secM2" class="hidden">
+        <div class="no-print max-w-md mx-auto bg-white p-5 rounded-xl shadow-md mb-6 border text-center">
+            <h2 class="text-base font-bold mb-3">Jadwal Ujian Siswa</h2>
+            <div class="grid grid-cols-2 gap-2">
+                <select id="sTglM2" onchange="loadJadwalSiswa()" class="text-xs border p-2 rounded"><option value="SEMUA">-- Semua Hari --</option></select>
+                <select id="sKlsM2" onchange="loadJadwalSiswa()" class="text-xs border p-2 rounded"><option value="SEMUA">-- Semua Kelas --</option></select>
+            </div>
+        </div>
+        <div class="flex flex-col items-center">
+            <div class="no-print w-full max-w-2xl mb-2 text-right"><button onclick="unduhGambar('areaJadwalSiswa', 'Jadwal.png', 'btnDlM2')" id="btnDlM2" class="bg-blue-600 text-white text-xs px-3 py-1 rounded">Unduh PNG</button></div>
+            <div id="areaJadwalSiswa" class="w-full max-w-2xl bg-white p-5 rounded shadow border">
+                <table class="w-full text-xs border-collapse border border-slate-800">
+                    <thead><tr class="bg-slate-200 font-bold"><th class="border p-1.5">No</th><th class="border p-1.5">Tanggal</th><th class="border p-1.5">Kelas</th><th class="border p-1.5">Jam</th><th class="border p-1.5">Waktu</th><th class="border p-1.5">Mapel</th></tr></thead>
+                    <tbody id="tbM2"><tr><td colspan="6" class="text-center py-3">Memuat...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODUL 6: RUANG UJIAN ONLINE -->
+    <div id="secM6" class="hidden max-w-2xl mx-auto">
+        <div class="bg-blue-600 text-white rounded-2xl p-6 shadow-lg mb-6 text-center border border-blue-500">
+            <div class="w-14 h-14 bg-white rounded-2xl shadow flex items-center justify-center p-1.5 mx-auto mb-3">
+                <img id="logoUjianHeader" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR150c4ZqMXZ4qrhx1d3eDSEq8fI1OHjwzcaDOjsmJDsK4Ug3Iqittu9xBI&s=10" class="max-w-full max-h-full object-contain" crossorigin="anonymous">
+            </div>
+            <h2 id="hdrUjianJudul" class="text-sm sm:text-base font-extrabold uppercase tracking-wide">PORTAL PENILAIAN SUMATIF TENGAH SEMESTER</h2>
+            <h3 id="hdrUjianSekolah" class="text-xs sm:text-sm font-bold uppercase tracking-wide my-1">SMP NEGERI 1 KANDAT</h3>
+            <p id="hdrUjianSub" class="text-[11px] font-medium opacity-90 uppercase">SEMESTER 1 TAHUN AJARAN 2026/2027</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 mb-6">
+            <h3 class="text-sm font-bold text-blue-600 mb-4">Pilih Jadwal & Kelas</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">1. Pilih Hari</label>
+                    <select id="sHariUjian" onchange="loadUjianSelected()" class="w-full text-xs font-medium border border-slate-300 p-2.5 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <option value="">-- Memuat Hari --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">2. Pilih Kelas</label>
+                    <select id="sKlsUjian" onchange="loadUjianSelected()" class="w-full text-xs font-medium border border-slate-300 p-2.5 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <option value="">-- Memuat Kelas --</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">3. Pilih Jam Ke-</label>
+                    <select id="sJamUjian" onchange="loadUjianSelected()" class="w-full text-xs font-medium border border-slate-300 p-2.5 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none transition">
+                        <option value="">-- Memuat Jam --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="boxHasilUjian">
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 text-center">
+                <p class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mb-1">MATA PELAJARAN</p>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">Memuat...</h2>
+                <button disabled class="w-full bg-slate-200 text-slate-400 font-extrabold py-3 px-6 rounded-xl text-xs cursor-not-allowed">
+                    Memuat...
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODUL 3: JADWAL PENGAWAS (GURU) -->
+    <div id="secM3" class="hidden">
+        <div class="no-print max-w-xl mx-auto bg-white p-5 rounded-xl shadow-md mb-6 border">
+            <h2 class="text-base font-bold text-center mb-3">Jadwal Kepengawasan Ujian</h2>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+                <select id="sTglM3" onchange="loadJadwalPengawas()" class="text-xs border p-1.5 rounded"><option value="SEMUA">-- Tanggal --</option></select>
+                <select id="sKlsM3" onchange="loadJadwalPengawas()" class="text-xs border p-1.5 rounded"><option value="SEMUA">-- Kelas --</option></select>
+            </div>
+            <div class="grid grid-cols-2 gap-2 mb-3">
+                <select id="sPengM3" onchange="loadJadwalPengawas()" class="text-xs border p-1.5 rounded"><option value="SEMUA">-- Pengawas --</option></select>
+                <select id="sRngM3" onchange="loadJadwalPengawas()" class="text-xs border p-1.5 rounded"><option value="SEMUA">-- Ruangan --</option></select>
+            </div>
+        </div>
+        <div class="flex flex-col items-center">
+            <div id="areaPengawas" class="w-[195mm] bg-white p-6 rounded shadow border">
+                <table class="w-full text-xs border-collapse border border-slate-800">
+                    <thead><tr class="bg-slate-200 font-bold"><th class="border p-2">No</th><th class="border p-2">Tanggal</th><th class="border p-2">Kelas</th><th class="border p-2">Jam</th><th class="border p-2">Waktu</th><th class="border p-2">Ruang</th><th class="border p-2">Pengawas</th></tr></thead>
+                    <tbody id="tbM3"><tr><td colspan="7" class="text-center py-3">Memuat...</td></tr></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODUL 4: KARTU KOLEKTIF (PANITIA) -->
+    <div id="secM4" class="hidden">
+        <div class="no-print max-w-md mx-auto bg-white p-5 rounded-xl shadow-md mb-6 border text-center">
+            <h2 class="text-base font-bold mb-2">Cetak Kartu Kolektif</h2>
+            <select id="sKlsM4" onchange="loadKolektif()" class="w-full text-xs border p-2 rounded mb-3"><option value="">-- Pilih Kelas --</option></select>
+            <button onclick="window.print()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs py-2 rounded font-bold transition">🖨️ Cetak F4</button>
+        </div>
+        <div id="boxM4" class="print-full flex flex-col items-center"></div>
+    </div>
+
+    <!-- MODUL 5: PESERTA RUANGAN (PANITIA) -->
+    <div id="secM5" class="hidden">
+        <div class="no-print max-w-md mx-auto bg-white p-5 rounded-xl shadow-md mb-6 border text-center">
+            <h2 class="text-base font-bold mb-2">Daftar Peserta Tempel Ruangan</h2>
+            <select id="sRngM5" onchange="loadDaftarRuang()" class="w-full text-xs border p-2 rounded mb-3"><option value="">-- Pilih Ruangan --</option></select>
+            <button onclick="window.print()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs py-2 rounded font-bold transition">🖨️ Cetak F4</button>
+        </div>
+        <div id="boxM5" class="print-full flex flex-col items-center"></div>
+    </div>
+
+    <!-- SKRIP UTAMA & KONEKSI API GOOGLE APPS SCRIPT -->
+    <script>
+        const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwEYtP_8p1_DMr6gyDoqm60OVkxyBjX4RuEtu0faWpzdZ8sCrF9mG5yCXcF61Lvzo2pdA/exec";
+
+        // Membaca parameter ?role=siswa atau ?role=guru dari URL Netlify
+        const urlParams = new URLSearchParams(window.location.search);
+        const CURRENT_ROLE = (urlParams.get('role') || 'guru').toLowerCase();
+
+        // Fungsi penghubung ke Google Apps Script
+        async function callGAS(action, params = {}) {
+            const url = new URL(GAS_API_URL);
+            url.searchParams.set("action", action);
+            Object.keys(params).forEach(key => {
+                if (params[key] !== undefined && params[key] !== null) {
+                    url.searchParams.set(key, params[key]);
+                }
+            });
+
+            const response = await fetch(url.toString(), {
+                method: "GET",
+                redirect: "follow"
+            });
+            if (!response.ok) {
+                throw new Error("Gagal terhubung ke server (" + response.status + ")");
+            }
+            return await response.json();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            aturTampilanRole(CURRENT_ROLE);
+        });
+
+        function aturTampilanRole(role) {
+            const badge = document.getElementById('badgeRoleTitle');
+            const menu3 = document.getElementById('btnNav3');
+            const menu4 = document.getElementById('btnNav4');
+            const menu5 = document.getElementById('btnNav5');
+            const card3 = document.getElementById('cardMenu3');
+            const card4 = document.getElementById('cardMenu4');
+            const card5 = document.getElementById('cardMenu5');
+
+            if (role === 'siswa') {
+                if (badge) badge.innerText = "PORTAL KHUSUS SISWA";
+                if (menu3) menu3.style.display = 'none';
+                if (menu4) menu4.style.display = 'none';
+                if (menu5) menu5.style.display = 'none';
+                if (card3) card3.style.display = 'none';
+                if (card4) card4.style.display = 'none';
+                if (card5) card5.style.display = 'none';
+                switchModul(0);
+            } else {
+                if (badge) badge.innerText = "PORTAL UJIAN SMP NEGERI 1 KANDAT";
+                switchModul(0);
+            }
+        }
+
+        function switchModul(num) {
+            for (let i = 0; i <= 6; i++) {
+                const btn = document.getElementById('btnNav' + i);
+                const sec = document.getElementById('secM' + i);
+                if (btn) btn.className = "px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
+                if (sec) sec.classList.add('hidden');
+            }
+            const activeBtn = document.getElementById('btnNav' + num);
+            const activeSec = document.getElementById('secM' + num);
+            if (activeBtn) activeBtn.className = "px-3.5 py-2 rounded-lg bg-white shadow text-indigo-700 font-extrabold transition";
+            if (activeSec) activeSec.classList.remove('hidden');
+
+            if (num === 2) initM2();
+            if (num === 3) initM3();
+            if (num === 4) initM4();
+            if (num === 5) initM5();
+            if (num === 6) initM6();
+        }
+
+        function convertImgToBase64(imgElement, srcUrl) {
+            if (!srcUrl) return;
+            const img = new Image();
+            img.crossOrigin = "Anonymous";
+            img.onload = function () {
+                const canvas = document.createElement("canvas");
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0);
+                imgElement.src = canvas.toDataURL("image/png");
+                imgElement.classList.remove("hidden");
+            };
+            img.onerror = function () {
+                imgElement.src = srcUrl;
+                imgElement.classList.remove("hidden");
+            };
+            img.src = srcUrl;
+        }
+
+        /* MODUL 1: KARTU SISWA */
+        async function submitCariKartu(e) {
+            e.preventDefault();
+            const nis = document.getElementById("nisInput").value.trim();
+            const btn = document.getElementById("btnCariM1");
+            btn.disabled = true;
+            btn.innerText = "Mencari...";
+
+            try {
+                const res = await callGAS("cariSiswaByNis", { nis });
+                if (res.success) {
+                    const d = res.data, s = res.sekolah;
+                    document.getElementById("nSekolah").innerText = s.namaSekolah;
+                    document.getElementById("nUjian").innerText = s.namaUjian;
+                    document.getElementById("rNis").innerText = d.nis;
+                    document.getElementById("rPass").innerText = d.password;
+                    document.getElementById("rNama").innerText = d.nama;
+                    document.getElementById("rKelas").innerText = d.kelas;
+                    document.getElementById("rNo").innerText = d.noPeserta;
+                    document.getElementById("rRuang").innerText = d.ruang;
+                    document.getElementById("tKota").innerText = s.kota;
+                    document.getElementById("tTgl").innerText = s.tanggalTtd;
+                    document.getElementById("tKepsek").innerText = s.namaKepsek;
+
+                    if (s.logoSekolah) convertImgToBase64(document.getElementById("logoSekolah"), s.logoSekolah);
+                    if (s.ttdKepsek) convertImgToBase64(document.getElementById("imgTtd"), s.ttdKepsek);
+                    if (d.foto) {
+                        const imgF = document.createElement("img");
+                        imgF.className = "w-full h-full object-cover";
+                        convertImgToBase64(imgF, d.foto);
+                        document.getElementById("boxFoto").innerHTML = "";
+                        document.getElementById("boxFoto").appendChild(imgF);
+                    } else {
+                        document.getElementById("boxFoto").innerHTML = "FOTO";
+                    }
+                    document.getElementById("cardContainer").classList.remove("hidden");
+                } else {
+                    alert(res.message);
+                }
+            } catch (err) {
+                alert("Gagal memuat data: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Cari Kartu Ujian";
+            }
+        }
+
+        /* MODUL 2: JADWAL SISWA */
+        let isM2Init = false;
+        async function initM2() {
+            if (isM2Init) return;
+            try {
+                const res = await callGAS("getFilterJadwalSiswa");
+                const st = document.getElementById("sTglM2"), sk = document.getElementById("sKlsM2");
+                if (res.tanggal) res.tanggal.forEach(t => st.innerHTML += `<option value="${t}">${t}</option>`);
+                if (res.kelas) res.kelas.forEach(k => sk.innerHTML += `<option value="${k}">Kelas ${k}</option>`);
+                isM2Init = true;
+                loadJadwalSiswa();
+            } catch (err) {
+                document.getElementById("tbM2").innerHTML = `<tr><td colspan="6" class="text-center py-3 text-red-500">Gagal memuat filter: ${err.message}</td></tr>`;
+            }
+        }
+
+        async function loadJadwalSiswa() {
+            const t = document.getElementById("sTglM2").value, k = document.getElementById("sKlsM2").value;
+            const tb = document.getElementById("tbM2");
+            tb.innerHTML = `<tr><td colspan="6" class="text-center py-3">Memuat...</td></tr>`;
+            try {
+                const res = await callGAS("getJadwalUjian", { tanggal: t, kelas: k });
+                if (res.success && res.data.length > 0) {
+                    tb.innerHTML = res.data.map((j, i) => `<tr class="text-center border-b"><td class="border p-1">${i+1}</td><td class="border text-left px-2">${j.tanggal}</td><td class="border">${j.kelas}</td><td class="border">${j.jamKe}</td><td class="border">${j.waktu}</td><td class="border text-left px-2 font-bold">${j.mapel}</td></tr>`).join('');
+                } else {
+                    tb.innerHTML = `<tr><td colspan="6" class="text-center py-3 text-red-500">Tidak ada jadwal.</td></tr>`;
+                }
+            } catch (err) {
+                tb.innerHTML = `<tr><td colspan="6" class="text-center py-3 text-red-500">Error: ${err.message}</td></tr>`;
+            }
+        }
+
+        /* MODUL 6: UJIAN ONLINE */
+        let isM6Init = false;
+        async function initM6() {
+            if (isM6Init) return;
+            try {
+                const res = await callGAS("getFilterUjian");
+                const sH = document.getElementById("sHariUjian");
+                const sK = document.getElementById("sKlsUjian");
+                const sJ = document.getElementById("sJamUjian");
+
+                if (res.sekolah) {
+                    const s = res.sekolah;
+                    if (s.namaUjian) document.getElementById("hdrUjianJudul").innerText = s.namaUjian;
+                    if (s.namaSekolah) document.getElementById("hdrUjianSekolah").innerText = s.namaSekolah;
+                    if (s.tahunAjaran) document.getElementById("hdrUjianSub").innerText = "SEMESTER 1 TAHUN AJARAN " + s.tahunAjaran;
+                    if (s.logoSekolah) convertImgToBase64(document.getElementById("logoUjianHeader"), s.logoSekolah);
+                }
+
+                sH.innerHTML = res.hari && res.hari.length ? res.hari.map(h => `<option value="${h}">${h}</option>`).join('') : '<option value="">- Tidak Ada Hari -</option>';
+                sK.innerHTML = res.kelas && res.kelas.length ? res.kelas.map(k => `<option value="${k}">${k}</option>`).join('') : '<option value="7">7</option><option value="8">8</option><option value="9">9</option>';
+                sJ.innerHTML = res.jam && res.jam.length ? res.jam.map(j => `<option value="${j}">${j}</option>`).join('') : '<option value="">- Tidak Ada Jam -</option>';
+
+                isM6Init = true;
+                loadUjianSelected();
+            } catch (err) {
+                alert("Gagal memuat filter ujian: " + err.message);
+            }
+        }
+
+        async function loadUjianSelected() {
+            const h = document.getElementById("sHariUjian").value;
+            const k = document.getElementById("sKlsUjian").value;
+            const j = document.getElementById("sJamUjian").value;
+            const container = document.getElementById("boxHasilUjian");
+
+            container.innerHTML = `
+                <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 text-center">
+                    <p class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mb-1">MATA PELAJARAN</p>
+                    <h2 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">Mencari Jadwal...</h2>
+                    <button disabled class="w-full bg-slate-200 text-slate-400 font-extrabold py-3 px-6 rounded-xl text-xs cursor-not-allowed">
+                        Mencari...
+                    </button>
+                </div>
+            `;
+
+            try {
+                const res = await callGAS("getCariUjian", { hari: h, kelas: k, jam: j });
+                if (res.success && res.data && res.data.length > 0) {
+                    container.innerHTML = res.data.map(item => `
+                        <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 text-center mb-4">
+                            <p class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mb-1">MATA PELAJARAN</p>
+                            <h2 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">${item.mapel}</h2>
+                            ${item.token && item.token !== '-' ? `
+                                <div class="mb-4 bg-amber-50 border border-amber-200 text-amber-900 rounded-xl p-2.5 flex items-center justify-between text-xs max-w-xs mx-auto">
+                                    <span class="font-bold">TOKEN:</span>
+                                    <span class="font-mono font-extrabold text-sm tracking-widest bg-amber-200/70 px-2 py-0.5 rounded">${item.token}</span>
+                                </div>
+                            ` : ''}
+                            ${item.link && item.link !== '#' ? `
+                                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3 px-6 rounded-xl text-xs shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                                    🚀 Buka Ujian Sekarang
+                                </a>
+                            ` : `
+                                <button disabled class="w-full bg-slate-300 text-slate-500 font-extrabold py-3 px-6 rounded-xl text-xs cursor-not-allowed">
+                                    Link Ujian Belum Tersedia
+                                </button>
+                            `}
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = `
+                        <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-200 text-center">
+                            <p class="text-[10px] font-bold text-slate-400 tracking-wider uppercase mb-1">MATA PELAJARAN</p>
+                            <h2 class="text-xl sm:text-2xl font-black text-slate-800 mb-4">Tidak Ada Ujian Hari Ini</h2>
+                            <button disabled class="w-full bg-slate-200 text-slate-400 font-extrabold py-3 px-6 rounded-xl text-xs cursor-not-allowed">
+                                Ujian Belum Tersedia
+                            </button>
+                        </div>
+                    `;
+                }
+            } catch (err) {
+                container.innerHTML = `<div class="bg-white p-6 rounded-2xl shadow-md border border-red-200 text-center text-red-600 text-xs font-bold">Error: ${err.message}</div>`;
+            }
+        }
+
+        /* MODUL 3: JADWAL PENGAWAS */
+        let isM3Init = false;
+        async function initM3() {
+            if (isM3Init) return;
+            try {
+                const res = await callGAS("getFilterDataPengawas");
+                const st = document.getElementById("sTglM3"), sk = document.getElementById("sKlsM3");
+                const sp = document.getElementById("sPengM3"), sr = document.getElementById("sRngM3");
+                if (res.tanggal) res.tanggal.forEach(t => st.innerHTML += `<option value="${t}">${t}</option>`);
+                if (res.kelas) res.kelas.forEach(k => sk.innerHTML += `<option value="${k}">${k}</option>`);
+                if (res.pengawas) res.pengawas.forEach(p => sp.innerHTML += `<option value="${p}">${p}</option>`);
+                if (res.ruang) res.ruang.forEach(r => sr.innerHTML += `<option value="${r}">${r}</option>`);
+                isM3Init = true;
+                loadJadwalPengawas();
+            } catch (err) {
+                document.getElementById("tbM3").innerHTML = `<tr><td colspan="7" class="text-center py-3 text-red-500">Gagal memuat filter: ${err.message}</td></tr>`;
+            }
+        }
+
+        async function loadJadwalPengawas() {
+            const t = document.getElementById("sTglM3").value, k = document.getElementById("sKlsM3").value;
+            const p = document.getElementById("sPengM3").value, r = document.getElementById("sRngM3").value;
+            const tb = document.getElementById("tbM3");
+            tb.innerHTML = `<tr><td colspan="7" class="text-center py-3">Memuat...</td></tr>`;
+            try {
+                const res = await callGAS("getJadwalPengawas", { pengawas: p, ruang: r, tanggal: t, kelas: k, jam: "SEMUA" });
+                if (res.success && res.data.length > 0) {
+                    tb.innerHTML = res.data.map((x, i) => `<tr class="text-center border-b"><td class="border p-1.5">${i+1}</td><td class="border text-left px-2">${x.tanggal}</td><td class="border">${x.kelas}</td><td class="border">${x.jamKe}</td><td class="border">${x.waktu}</td><td class="border font-bold">${x.ruang}</td><td class="border text-left px-2 font-bold">${x.namaPengawas}</td></tr>`).join('');
+                } else {
+                    tb.innerHTML = `<tr><td colspan="7" class="text-center py-3 text-red-500">Tidak ada jadwal.</td></tr>`;
+                }
+            } catch (err) {
+                tb.innerHTML = `<tr><td colspan="7" class="text-center py-3 text-red-500">Error: ${err.message}</td></tr>`;
+            }
+        }
+
+        /* MODUL 4: KARTU KOLEKTIF */
+        let isM4Init = false;
+        async function initM4() {
+            if (isM4Init) return;
+            try {
+                const list = await callGAS("getDaftarKelas");
+                const s = document.getElementById("sKlsM4");
+                if (list && list.length > 0) {
+                    list.forEach(k => s.innerHTML += `<option value="${k}">Kelas ${k}</option>`);
+                }
+                isM4Init = true;
+            } catch (err) {
+                alert("Gagal memuat daftar kelas: " + err.message);
+            }
+        }
+
+        async function loadKolektif() {
+            const k = document.getElementById("sKlsM4").value;
+            const box = document.getElementById("boxM4");
+            if (!k) {
+                box.innerHTML = "";
+                return;
+            }
+            box.innerHTML = `<div class="bg-white px-6 py-4 rounded-xl shadow text-xs font-semibold text-slate-600">Memuat kartu kolektif kelas ${k}...</div>`;
+
+            try {
+                const res = await callGAS("getSiswaByKelas", { kelas: k });
+                if (res && res.success && res.data && res.data.length > 0) {
+                    const s = res.sekolah;
+                    const items = res.data;
+                    let pagesHtml = "";
+
+                    for (let i = 0; i < items.length; i += 8) {
+                        const chunk = items.slice(i, i + 8);
+                        pagesHtml += `
+                            <div class="f4-sheet bg-white p-4 mb-6 shadow border grid grid-cols-2 content-start gap-3 page-break">
+                                ${chunk.map(d => `
+                                    <div class="id-card-kolektif bg-white p-2.5 rounded border border-slate-400 flex flex-col justify-between">
+                                        <div class="border-b pb-1 mb-1 flex items-center justify-between">
+                                            ${s.logoSekolah ? `<img src="${s.logoSekolah}" class="w-7 h-7 object-contain">` : `<div class="w-7"></div>`}
+                                            <div class="text-center flex-1 px-1">
+                                                <h2 class="text-[9px] font-bold uppercase leading-tight">${s.namaSekolah}</h2>
+                                                <p class="text-[7.5px] font-semibold uppercase leading-tight">${s.namaUjian}</p>
+                                            </div>
+                                            <div class="w-7"></div>
+                                        </div>
+
+                                        <div class="grid grid-cols-4 gap-1.5 my-auto items-center">
+                                            <div class="col-span-1 w-[16mm] h-[21mm] bg-slate-200 border text-[7px] flex items-center justify-center text-slate-400 font-bold overflow-hidden">
+                                                ${d.foto ? `<img src="${d.foto}" class="w-full h-full object-cover">` : 'FOTO'}
+                                            </div>
+                                            <div class="col-span-3">
+                                                <table class="w-full text-[8px] text-left leading-snug">
+                                                    <tr><td class="w-14">Username</td><td>: <span class="font-bold">${d.nis}</span></td></tr>
+                                                    <tr><td>Password</td><td>: <span class="font-bold text-indigo-700">${d.password}</span></td></tr>
+                                                    <tr><td>Nama</td><td>: <span class="font-bold">${d.nama}</span></td></tr>
+                                                    <tr><td>Kelas</td><td>: <span>${d.kelas}</span></td></tr>
+                                                    <tr><td>No Ujian</td><td>: <span class="font-bold">${d.noPeserta}</span></td></tr>
+                                                    <tr><td>Ruang</td><td>: <span>${d.ruang}</span></td></tr>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <div class="flex justify-between items-end text-[7px] border-t pt-1 mt-1">
+                                            <span>*Wajib dibawa</span>
+                                            <div class="text-center leading-tight">
+                                                <p>${s.kota}, ${s.tanggalTtd}</p>
+                                                <p>Kepala Sekolah,</p>
+                                                ${s.ttdKepsek ? `<img src="${s.ttdKepsek}" class="h-6 mx-auto object-contain">` : `<div class="h-6"></div>`}
+                                                <p class="font-bold underline">${s.namaKepsek}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    }
+                    box.innerHTML = pagesHtml;
+                } else {
+                    box.innerHTML = `<div class="bg-white px-6 py-4 rounded-xl shadow text-xs font-semibold text-red-600">${(res && res.message) ? res.message : 'Data siswa tidak ditemukan.'}</div>`;
+                }
+            } catch (err) {
+                box.innerHTML = `<div class="bg-white px-6 py-4 rounded-xl shadow text-xs font-semibold text-red-600">Terjadi kesalahan: ${err.message}</div>`;
+            }
+        }
+
+        /* MODUL 5: PESERTA TEMPEL RUANGAN */
+        let isM5Init = false;
+        async function initM5() {
+            if (isM5Init) return;
+            try {
+                const list = await callGAS("getDaftarRuang");
+                const s = document.getElementById("sRngM5");
+                if (list && list.length > 0) {
+                    list.forEach(r => {
+                        const label = /^ruang/i.test(r) ? r : `Ruang ${r}`;
+                        s.innerHTML += `<option value="${r}">${label}</option>`;
+                    });
+                }
+                isM5Init = true;
+            } catch (err) {
+                alert("Gagal memuat daftar ruangan: " + err.message);
+            }
+        }
+
+        async function loadDaftarRuang() {
+            const r = document.getElementById("sRngM5").value;
+            const box = document.getElementById("boxM5");
+            if (!r) {
+                box.innerHTML = "";
+                return;
+            }
+            box.innerHTML = `<div class="bg-white px-6 py-4 rounded-xl shadow text-xs font-semibold text-slate-600">Memuat daftar peserta ${r}...</div>`;
+
+            try {
+                const res = await callGAS("getSiswaByRuang", { ruang: r });
+                if (res && res.success && res.data && res.data.length > 0) {
+                    const s = res.sekolah;
+                    const list = res.data;
+                    const judulRuang = /^ruang/i.test(r) ? r.toUpperCase() : `RUANG ${r.toUpperCase()}`;
+                    const rowsPerPage = 32;
+                    let pagesHtml = "";
+
+                    for (let i = 0; i < list.length; i += rowsPerPage) {
+                        const chunk = list.slice(i, i + rowsPerPage);
+                        pagesHtml += `
+                            <div class="f4-sheet bg-white p-7 mb-6 shadow border flex flex-col justify-between page-break">
+                                <div>
+                                    <div class="border-b-2 border-slate-900 pb-2.5 mb-4 flex items-center justify-between">
+                                        ${s.logoSekolah ? `<img src="${s.logoSekolah}" class="w-12 h-12 object-contain">` : `<div class="w-12"></div>`}
+                                        <div class="text-center flex-1 px-2">
+                                            <h2 class="text-base font-extrabold uppercase tracking-wide">${s.namaSekolah}</h2>
+                                            <p class="text-xs font-bold uppercase">${s.namaUjian}</p>
+                                            ${s.tahunAjaran ? `<p class="text-[11px] font-semibold uppercase">TAHUN AJARAN ${s.tahunAjaran}</p>` : ''}
+                                        </div>
+                                        <div class="w-12"></div>
+                                    </div>
+
+                                    <div class="text-center mb-4">
+                                        <h1 class="text-base font-extrabold uppercase underline">DAFTAR PESERTA UJIAN</h1>
+                                        <p class="text-sm font-extrabold text-indigo-900 uppercase mt-1">LOKASI: ${judulRuang}</p>
+                                    </div>
+
+                                    <table class="w-full text-xs border-collapse border border-slate-800">
+                                        <thead>
+                                            <tr class="bg-slate-200 text-center uppercase font-bold">
+                                                <th class="border border-slate-800 p-1.5 w-10">No</th>
+                                                <th class="border border-slate-800 p-1.5 w-36">No. Peserta</th>
+                                                <th class="border border-slate-800 p-1.5">Nama Peserta</th>
+                                                <th class="border border-slate-800 p-1.5 w-12">L/P</th>
+                                                <th class="border border-slate-800 p-1.5 w-20">Kelas</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${chunk.map((d, idx) => `
+                                                <tr class="text-center">
+                                                    <td class="border border-slate-800 p-1">${i + idx + 1}</td>
+                                                    <td class="border border-slate-800 p-1 font-mono font-bold">${d.noPeserta}</td>
+                                                    <td class="border border-slate-800 p-1 px-2 text-left font-semibold uppercase">${d.nama}</td>
+                                                    <td class="border border-slate-800 p-1">${d.jk}</td>
+                                                    <td class="border border-slate-800 p-1 font-bold">${d.kelas}</td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <div class="flex justify-between items-end text-xs pt-4 mt-4 border-t border-slate-300">
+                                    <span class="text-slate-500 italic text-[11px]">* Ditempel pada pintu masuk ${judulRuang} (Total: ${list.length} Peserta)</span>
+                                    <div class="text-center min-w-[55mm]">
+                                        <p>${s.kota}, ${s.tanggalTtd}</p>
+                                        <p>Kepala Sekolah,</p>
+                                        ${s.ttdKepsek ? `<img src="${s.ttdKepsek}" class="h-12 mx-auto my-1 object-contain">` : `<div class="h-12"></div>`}
+                                        <p class="font-bold underline">${s.namaKepsek}</p>
+                                        ${s.nipKepsek && s.nipKepsek !== '-' ? `<p class="text-[11px]">NIP. ${s.nipKepsek}</p>` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                    box.innerHTML = pagesHtml;
+                } else {
+                    box.innerHTML = `<div class="bg-white px-6 py-4 rounded-xl shadow text-xs font-semibold text-red-600">${(res && res.message) ? res.message : 'Data peserta untuk ruangan ini tidak ditemukan.'}</div>`;
+                }
+            } catch (err) {
+                box.innerHTML = `<div class="bg-white px-6 py-4 rounded-xl shadow text-xs font-semibold text-red-600">Gagal memuat data ruangan: ${err.message}</div>`;
+            }
+        }
+
+        function unduhGambar(elementId, fileName, btnId) {
+            const element = document.getElementById(elementId);
+            const btn = document.getElementById(btnId);
+            btn.disabled = true;
+            btn.innerText = "Mengunduh...";
+            setTimeout(() => {
+                html2canvas(element, { scale: 3, useCORS: true }).then(canvas => {
+                    const link = document.createElement("a");
+                    link.download = fileName;
+                    link.href = canvas.toDataURL("image/png");
+                    link.click();
+                    btn.disabled = false;
+                    btn.innerText = "Unduh PNG";
+                });
+            }, 400);
+        }
+    </script>
+</body>
+</html>
